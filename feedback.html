@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GrowMap</title>
+    <link rel="stylesheet" href="feedback.css" />
+</head>
+
+<body>
+    <!-- =========================
+         NAVBAR
+         ========================= -->
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="logo"></div>
+            <span class="brand">GrowMap</span>
+        </div>
+
+        <nav class="nav-center" id="main-nav">
+            <a class="nav-link" href="home.html">Home</a>
+            <a class="nav-link" href="sobre.html">Sobre</a>
+            <a class="nav-link" href="planos.html">Orçamento</a>
+            <a class="nav-link" href="#roadmap">Parceiros</a>
+            <a class="nav-link" href="feedback.html">Feedback</a>
+        </nav>
+
+        <div class="nav-right">
+            <button class="login-btn">Login</button>
+            <button id="hamburger" class="hamburger" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+
+    <!-- =========================
+           SEÇÃO DE FEEDBACK
+           ========================= -->
+    <section class="feedback-section fade-in" id="feedback">
+        <div class="feedback-box">
+            <h2>Deixe seu Feedback 💬</h2>
+            <p>Sua opinião é essencial para melhorarmos a experiência do GrowMap.</p>
+
+            <div class="stars">
+                <span class="star" data-value="1">★</span>
+                <span class="star" data-value="2">★</span>
+                <span class="star" data-value="3">★</span>
+                <span class="star" data-value="4">★</span>
+                <span class="star" data-value="5">★</span>
+            </div>
+
+            <textarea rows="5" placeholder="Escreva seu comentário aqui..."></textarea>
+            <button class="btn-primary">Enviar Avaliação</button>
+            <p id="feedback-msg" class="feedback-msg"></p>
+        </div>
+    </section>
+    <!-- =========================
+           SEÇÃO DE COMENTÁRIOS
+           ========================= -->
+    <!-- =========================
+       SEÇÃO DE COMENTÁRIOS
+       ========================= -->
+    <section class="comments-section fade-in" id="comments">
+        <div class="comments-box">
+            <h2>O que as pessoas estão dizendo 🗨️</h2>
+
+            <div class="comment">
+                <div class="comment-content">
+                    <h4>Ohata - UI/UX Design </h4>
+                    <span class="comment-date">05/09/2025</span>
+                    <p>Achou a ideia ótima e sugeriu adiantar o back-end do projeto para evitar atrasos no próximo
+                        semestre, considerando a
+                        implementação futura da IA.</p>
+
+
+                </div>
+            </div>
+
+            <div class="comment">
+                <div class="comment-content">
+                    <h4>Face - SEBRAE</h4>
+                    <span class="comment-date">20/09/2025</span>
+                    <p>Apresentamos nossa ideia ao Face e recebemos feedbacks importantes sobre o que priorizar. A
+                        Nathalia sugeriu focar no
+                        tamanho das empresas e em um setor específico, começando pelo público corporativo. Também foi
+                        recomendado validar o
+                        problema diretamente com empresas e gerentes de RH para ter mais embasamento inicial.</p>
+                </div>
+            </div>
+
+            <div class="comment">
+                <div class="comment-content">
+                    <h4>Fabrício - Desenvolvimento Front-end</h4>
+                    <span class="comment-date">18/10/2025</span>
+                    <p>O projeto é grande, então é bom usar Angular no frontend. A ideia é consumir as APIs existentes,
+                        gerar um componente
+                        para cada tela e aproveitar bibliotecas prontas do Angular. O backend vai enviar os dados em
+                        JSON.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <br><br><br><br><br><br>
+    <footer>
+        © 2025 GrowMap — Desenvolvido por alunos de ADS - Facens, Sorocaba/SP
+    </footer>
+
+
+
+    <!-- =========================
+         SCRIPT MENU RESPONSIVO
+         ========================= -->
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navCenter = document.querySelector('.nav-center');
+
+        hamburger.addEventListener('click', () => {
+            navCenter.classList.toggle('open');
+            hamburger.classList.toggle('active');
+        });
+
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        function checkFade() {
+            const triggerBottom = window.innerHeight * 0.9;
+
+            fadeElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < triggerBottom) {
+                    el.classList.add('visible');
+                } else {
+                    el.classList.remove('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkFade);
+        window.addEventListener('load', checkFade);
+    </script>
+</body>
+
+</html>

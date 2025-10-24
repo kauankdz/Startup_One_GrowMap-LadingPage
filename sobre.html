@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GrowMap</title>
+    <link rel="stylesheet" href="sobre.css" />
+</head>
+
+<body>
+    <!-- =========================
+         NAVBAR
+         ========================= -->
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="logo"></div>
+            <span class="brand">GrowMap</span>
+        </div>
+
+        <nav class="nav-center" id="main-nav">
+            <a class="nav-link" href="home.html">Home</a>
+            <a class="nav-link" href="sobre.html">Sobre</a>
+            <a class="nav-link" href="planos.html">Orçamento</a>
+            <a class="nav-link" href="#roadmap">Parceiros</a>
+            <a class="nav-link" href="feedback.html">Feedback</a>
+        </nav>
+
+        <div class="nav-right">
+            <button class="login-btn">Login</button>
+            <button id="hamburger" class="hamburger" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================= SEÇÃO SOBRE ========================= -->
+    <section class="about-section container fade-in">
+        <h1>Sobre o Projeto</h1>
+        <p>
+            As empresas enfrentam dificuldades para identificar quais habilidades seus colaboradores precisam
+            desenvolver.
+            Muitos treinamentos são genéricos, pouco eficazes e não atendem às necessidades de cada profissional.
+            Ao mesmo tempo, os colaboradores buscam oportunidades de aprendizado que unam habilidades técnicas (hard
+            skills)
+            e comportamentais (soft skills), cada vez mais importantes no mercado de trabalho.
+        </p>
+        <p>
+            Este projeto propõe o desenvolvimento de uma plataforma <strong>SaaS</strong> de análise e desenvolvimento
+            de habilidades,
+            capaz de mapear competências, identificar lacunas e recomendar trilhas de aprendizado personalizadas.
+            A solução conecta colaboradores a projetos práticos e oferece acompanhamento da evolução, ajudando tanto
+            no crescimento profissional quanto na estratégia organizacional.
+        </p>
+    </section>
+
+    <!-- ========================= OBJETIVOS ========================= -->
+    <section class="objectives-section container fade-in">
+        <h2>Objetivos do Projeto</h2>
+        <p>
+            Criar uma solução digital que auxilie no mapeamento e desenvolvimento de habilidades dentro das empresas,
+            oferecendo recursos para identificar lacunas, propor trilhas de aprendizado e acompanhar a evolução dos
+            colaboradores.
+        </p>
+
+        <div class="objectives-list">
+            <div class="objective-item">📊 Mapear competências dos colaboradores, identificando lacunas de hard skills.
+            </div>
+            <div class="objective-item">🎯 Recomendar trilhas de aprendizado personalizadas com base no perfil e
+                objetivos.</div>
+            <div class="objective-item">⚡ Aplicar feedback em tempo real para acompanhar a evolução das habilidades.
+            </div>
+            <div class="objective-item">📈 Fornecer dashboards visuais e métricas de ROI sobre o desenvolvimento de
+                habilidades.</div>
+            <div class="objective-item">🔮 Antecipar demandas futuras por meio de análise preditiva.</div>
+        </div>
+    </section>
+
+    <!-- ========================= DESENVOLVEDORES ========================= -->
+    <section class="team-section container fade-in">
+        <h2>Equipe de Desenvolvimento</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="img/gabriel.jpeg" alt="Foto de Gabriel Mendes Nemeth" class="team-photo">
+                <h3>Gabriel Mendes Nemeth</h3>
+                <p>RA: 248472</p>
+                <p><strong>Especialista em Deploy</strong><br>Analista de Business Intelligence (BI), Analista de
+                    Viabilidade</p>
+            </div>
+
+            <div class="team-card">
+                <img src="img/kauan.jpeg" alt="Foto de Kauan Davi Bonan Andrade" class="team-photo">
+                <h3>Kauan Davi Bonan Andrade</h3>
+                <p>RA: 247794</p>
+                <p><strong>Scrum Master</strong><br>Consultor de Usabilidade, Desenvolvedor Front-end</p>
+            </div>
+
+            <div class="team-card">
+                <img src="img/lucas.jpeg" alt="Foto de Lucas Mendes Nemeth" class="team-photo">
+                <h3>Lucas Mendes Nemeth</h3>
+                <p>RA: 248569</p>
+                <p><strong>Engenheiro de Testes</strong><br>Analista de Suporte, Desenvolvedor Back-end</p>
+            </div>
+
+            <div class="team-card">
+                <img src="img/Larissa.jpeg" alt="Foto de Larissa Costa Gambary" class="team-photo">
+                <h3>Larrisa Costa Gambary</h3>
+                <p>RA: 247576</p>
+                <p><strong>Desenvolvedora Front-end</strong><br>Designer, Analista de Requisitos</p>
+            </div>
+
+            <div class="team-card">
+                <img src="img/rafa.jpeg" alt="Foto de Rafael Moraes da Costa" class="team-photo">
+                <h3>Rafael Moraes da Costa</h3>
+                <p>RA: 248390</p>
+                <p><strong>Gestor do Projeto</strong><br>Desenvolvedor Back-end, Product Owner</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================= FOOTER ========================= -->
+    <footer>
+        © 2025 GrowMap — Desenvolvido por alunos de ADS - Facens, Sorocaba/SP
+    </footer>
+
+    <!-- =========================
+             SCRIPT MENU RESPONSIVO
+             ========================= -->
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navCenter = document.querySelector('.nav-center');
+
+        hamburger.addEventListener('click', () => {
+            navCenter.classList.toggle('open');
+            hamburger.classList.toggle('active');
+        });
+
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        function checkFade() {
+            const triggerBottom = window.innerHeight * 0.9;
+
+            fadeElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < triggerBottom) {
+                    el.classList.add('visible');
+                } else {
+                    el.classList.remove('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkFade);
+        window.addEventListener('load', checkFade);
+    </script>
+</body>
+
+</html>

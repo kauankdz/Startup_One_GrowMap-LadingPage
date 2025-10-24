@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GrowMap</title>
+    <link rel="stylesheet" href="planos.css" />
+</head>
+
+<body>
+
+
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="logo"></div> <span class="brand">GrowMap</span>
+        </div>
+        </div>
+
+        <nav class="nav-center" id="main-nav">
+            <a class="nav-link" href="home.html">Home</a>
+            <a class="nav-link" href="sobre.html">Sobre</a>
+            <a class="nav-link" href="planos.html">Orçamento</a>
+            <a class="nav-link" href="#roadmap">Parceiros</a>
+            <a class="nav-link" href="feedback.html">Feedback</a>
+        </nav>
+
+        <div class="nav-right">
+            <button class="login-btn">Login</button>
+
+            <!-- Toggle tema 
+            <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">🌙</button>-->
+
+            <!-- Hamburger (mobile) -->
+            <button id="hamburger" class="hamburger" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="plans card-section" id="plans">
+        <div class="container">
+            <h2>Solicite um Orçamento</h2>
+            <p>Receba um orçamento personalizado para sua empresa e descubra como o GrowMap pode potencializar suas
+                habilidades corporativas.</p>
+
+            <!-- Benefícios / Recursos -->
+            <div class="plan-benefits fade-in" style="margin-bottom:30px; color:var(--muted);">
+                <ul style="list-style-type: disc; display:inline-block; text-align:left; margin-top:10px;">
+                    <li>Relatórios detalhados de desempenho</li>
+                    <li>Trilhas de aprendizado personalizadas</li>
+                    <li>Automação de processos para aumentar produtividade</li>
+                    <li>Segurança de dados avançada</li>
+                    <li>Suporte dedicado</li>
+                </ul>
+            </div>
+
+            <!-- Formulário de orçamento -->
+            <form class="contact-form" id="budget-form">
+                <div class="row">
+                    <input type="text" name="name" placeholder="Seu nome" required />
+                    <input type="email" name="email" placeholder="Seu e-mail" required />
+                </div>
+
+                <div class="row">
+                    <input type="text" name="company" placeholder="Nome da empresa" required />
+                    <input type="tel" name="phone" placeholder="Telefone" required />
+                </div>
+
+                <div class="row">
+                    <input type="number" name="employees" placeholder="Número de funcionários" min="1" required />
+                    <input type="number" name="departments" placeholder="Número de setores" min="1" required />
+                    <input type="number" name="admins" placeholder="Número de administradores" min="1" required />
+                </div>
+
+                <textarea name="message" placeholder="Detalhes adicionais / Mensagem" rows="5"></textarea>
+
+                <div class="form-actions" style="text-align:center; margin-top:10px;">
+                    <button type="submit" class="btn-primary">Enviar</button>
+                </div>
+            </form>
+
+            <!-- Mensagem motivacional -->
+            <p style="text-align:center; margin-top:20px; color:var(--muted);">
+                Preencha o formulário e nossa equipe entrará em contato em breve com uma proposta sob medida para a sua
+                empresa!
+            </p>
+        </div>
+    </section>
+    <!-- ========================= FOOTER ========================= -->
+    <footer>
+        © 2025 GrowMap — Desenvolvido por alunos de ADS - Facens, Sorocaba/SP
+    </footer>
+
+    <!-- =========================
+         CONTATO
+         ========================= 
+    <section class="contact card-section" id="contact">
+        <div class="container">
+            <h2>Fale Conosco</h2>
+            <p>Entre em contato com nossa equipe para tirar dúvidas, enviar sugestões ou obter mais informações sobre o
+                GrowMap.</p>
+
+            <form class="contact-form" id="contact-form">
+                <div class="row">
+                    <input type="text" name="name" placeholder="Seu nome" required />
+                    <input type="email" name="email" placeholder="Seu e-mail" required />
+                </div>
+
+                <div class="row">
+                    <input type="text" name="subject" placeholder="Assunto" required />
+                    <input type="tel" name="phone" placeholder="Telefone (opcional)" />
+                </div>
+
+                <textarea name="message" placeholder="Mensagem" rows="5" required></textarea>
+
+                <div class="form-actions" style="text-align:center; margin-top:10px;">
+                    <button type="submit" class="btn-primary">Enviar</button>
+                </div>
+            </form>
+            <br><br>
+            <div class="contact-info" style="text-align:center; margin-top:30px; color:var(--muted);">
+                <p>📍 Endereço: Sorocaba, SP — Brasil</p>
+                <p>📞 Telefone: (15) 0000-0000</p>
+                <p>✉️ Email: contato@growmap.com</p>
+                <p>Siga-nos nas redes sociais: 📸 Instagram | 💼 LinkedIn | 🐱 GitHub</p>
+            </div>
+        </div>
+    </section>
+    </section>-->
+    <!-- =========================
+             SCRIPT MENU RESPONSIVO
+             ========================= -->
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navCenter = document.querySelector('.nav-center');
+
+        hamburger.addEventListener('click', () => {
+            navCenter.classList.toggle('open');
+            hamburger.classList.toggle('active');
+        });
+
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        function checkFade() {
+            const triggerBottom = window.innerHeight * 0.9;
+
+            fadeElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < triggerBottom) {
+                    el.classList.add('visible');
+                } else {
+                    el.classList.remove('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkFade);
+        window.addEventListener('load', checkFade);
+    </script>
+</body>
+
+</html>
